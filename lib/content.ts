@@ -97,22 +97,62 @@ export const services: Service[] = [
 ];
 
 export type CaseLink = { label: string; href: string };
+export type CaseImage = { src: string; alt: string; w: number; h: number };
 export type Case = {
+  slug: string;
   client: string;
   kind: string;
   stat: string;
   statLabel: string;
+  /** Short line for the card on the home page. */
   copy: string;
+  /** Card image on the home page, cropped with `pos`. */
   image: string;
   alt: string;
   pos?: string;
   links: CaseLink[];
+  /** Case study page. The proposal text is the source for every line below. */
+  objective: string;
+  challenge: string;
+  didLead: string;
+  did: string[];
+  results: string[];
+  /** First image is the page hero, the rest fill the gallery. */
+  gallery: CaseImage[];
 };
 
 // Case studies and links come from the LMM 2027 proposal. Images are placeholders cut from that
 // document, to be swapped for the original high resolution files.
+export const mayOne: Case = {
+  slug: "may-one",
+  client: "May One",
+  kind: "Sports medicine clinic",
+  stat: "$30K+",
+  statLabel: "in 30 days",
+  copy: "A premium membership offer, 3D visuals and a content and email strategy that more than doubled monthly revenue, without ads.",
+  image: "/work/may-one.webp",
+  alt: "May One 2.0 Founders Membership: the clinic reception with the May One name on the wall.",
+  links: [],
+  objective: "Help May One generate an additional $20K in revenue to support their clinic relocation, by building an offer and strategy that would drive fast results from their existing audience.",
+  challenge: "The founder was preparing to move into a new space, but monthly revenue had stalled. With only $8K to $10K coming in each month, she needed to more than double that quickly, and without ads.",
+  didLead: "LMM became her full service marketing team.",
+  did: [
+    "Built a premium membership offer",
+    "Produced 3D visuals",
+    "Launched a content strategy to drive urgency and sales",
+    "Created a social media and email marketing strategy",
+  ],
+  results: [
+    "$19,690 from premium offers",
+    "$11,000 from drop ins and recurring services",
+    "$30,690 in total within 30 days",
+  ],
+  gallery: [{ src: "/work/may-one.webp", alt: "May One 2.0 Founders Membership: the clinic reception with the May One name on the wall.", w: 440, h: 440 }],
+};
+
 export const cases: Case[] = [
   {
+    slug: "one-africa",
     client: "One Africa",
     kind: "Crowdfunding campaign for Repaired Nations",
     stat: "$11K+",
@@ -121,8 +161,31 @@ export const cases: Case[] = [
     image: "/work/africa-post.webp",
     alt: "The One Africa Project campaign graphic: a thatched round house with the line Invest in the Future of Africa.",
     links: [{ label: "Watch the campaign film", href: "https://drive.google.com/file/d/1xxKFe3RE9XHWnNhJuwGG4emzg-WbCLKn/view?usp=share_link" }],
+    objective: "Help Repaired Nations launch the One Africa Project and turn an ambitious vision for their Ghana property into a campaign people could see, understand and financially support.",
+    challenge: "Repaired Nations had a powerful vision, but needed the branding, storytelling and visual assets to communicate what they were building and mobilise their community.",
+    didLead: "LMM became their full service marketing team.",
+    did: [
+      "Rebranded the campaign and digital presence",
+      "Produced a documentary style campaign film",
+      "Created 3D renderings to bring the future vision to life",
+      "Developed and managed the fundraising campaign",
+      "Led campaign messaging, content and creative direction",
+    ],
+    results: [
+      "$11,000 raised through the campaign",
+      "The vision became a cohesive, marketable brand experience",
+      "Documentary and 3D assets that helped audiences picture the project’s future",
+    ],
+    gallery: [
+      { src: "/work/africa-3d-restaurant.webp", alt: "3D rendering of the One Africa project in Ghana, produced by LMM for Repaired Nations.", w: 925, h: 521 },
+      { src: "/work/africa-3d-room.webp", alt: "3D rendering of a guest room inside a thatched round house, with warm clay walls and two beds.", w: 800, h: 500 },
+      { src: "/work/africa-social.webp", alt: "The Repaired Nations Instagram profiles before and after the social media transformation.", w: 810, h: 526 },
+      { src: "/work/africa-post.webp", alt: "The One Africa Project campaign graphic: a thatched round house with the line Invest in the Future of Africa.", w: 432, h: 432 },
+      { src: "/work/africa-ad.webp", alt: "Campaign ad asking: Interested in investing in Ghana?", w: 324, h: 324 },
+    ],
   },
   {
+    slug: "a-holy-culture-christmas",
     client: "A Holy Culture Christmas",
     kind: "Album campaign",
     stat: "",
@@ -131,8 +194,26 @@ export const cases: Case[] = [
     image: "/work/covers/cover-05.webp",
     alt: "Single cover for A Holy Culture Christmas: a gloved hand holding a cassette tape against a blue sky.",
     links: [{ label: "Watch the music video", href: "https://youtu.be/8di3XdR2ZLQ?si=m93mNV8Y9JFkftni" }],
+    objective: "Turn A Holy Culture Christmas into a cohesive seasonal campaign that could bring multiple artists, releases, visuals and promotional moments together under one creative direction.",
+    challenge: "With multiple artists and moving pieces involved, the project needed one clear campaign identity, a rollout strategy and a team overseeing execution from concept through release.",
+    didLead: "LMM led the campaign from strategy to execution.",
+    did: [
+      "Developed the campaign branding, mood board and creative direction",
+      "Built the campaign strategy, content strategy and rollout calendar",
+      "Managed artist coordination and campaign execution",
+      "Directed music video content",
+      "Led video editing and campaign creative",
+      "Managed the social media and digital rollout",
+    ],
+    results: [
+      "One cohesive campaign built around multiple artists and releases",
+      "A unified visual identity across music, video and digital content",
+      "The full rollout managed from creative development through public launch",
+    ],
+    gallery: [{ src: "/work/covers/cover-05.webp", alt: "Single cover for A Holy Culture Christmas: a gloved hand holding a cassette tape against a blue sky.", w: 600, h: 600 }],
   },
   {
+    slug: "madam-lucy-gari",
     client: "Madam Lucy Gari",
     kind: "Rebranding, documentary and website",
     stat: "",
@@ -144,8 +225,28 @@ export const cases: Case[] = [
       { label: "Watch the documentary", href: "https://drive.google.com/file/d/1oCj4GYs_u7NaYLQaPQU5OR4IhLFHesI6/view?usp=share_link" },
       { label: "Visit the website", href: "https://madam-lucy.vercel.app/" },
     ],
+    objective: "Reposition Madam Lucy Gari with a professional brand and a compelling story that honours its Ghanaian roots while preparing the business for greater visibility, funding and growth.",
+    challenge: "Madam Lucy had spent more than a decade producing gari from cassava grown in Ghana’s Eastern Region, but the brand and its presentation did not fully reflect the quality, innovation or story behind the business. She needed a stronger identity and a story that could introduce her products to a larger audience and support the next stage of growth.",
+    didLead: "LMM became her full service marketing team.",
+    did: [
+      "Developed a refreshed brand identity",
+      "Repositioned the brand and its messaging",
+      "Produced a documentary highlighting her story and process",
+      "Developed campaign messaging and creative assets",
+    ],
+    results: [
+      "A refreshed, market ready brand with clearer positioning",
+      "Stronger brand storytelling",
+      "A documentary showcasing her story, her products and her community impact",
+    ],
+    gallery: [
+      { src: "/work/gari-farmer.webp", alt: "A woman in a green Madam Lucy Gari shirt and hairnet standing in a cassava field.", w: 1089, h: 726 },
+      { src: "/work/gari-products.webp", alt: "Packs of Madam Lucy Gari in beetroot, turmeric, original and herb flavours, surrounded by ingredients.", w: 580, h: 435 },
+      { src: "/work/gari-website.webp", alt: "The redesigned Madam Lucy Gari website, with the headline Gari, but better.", w: 772, h: 396 },
+    ],
   },
   {
+    slug: "the-reconnect",
     client: "The Reconnect",
     kind: "Event campaign for Holy Culture Radio",
     stat: "1,200+",
@@ -154,8 +255,25 @@ export const cases: Case[] = [
     image: "/work/reconnect.webp",
     alt: "The Reconnect, January 2026: where faith, culture and community collide.",
     links: [{ label: "Watch the recap", href: "https://www.youtube.com/watch?v=UjliBiDwr08" }],
+    objective: "Drive awareness and registrations for The Reconnect while creating a high impact, in person experience that reconnects youth, artists and community back to the Church.",
+    challenge: "Many youth and creatives feel disconnected from the Church, and traditional outreach methods are not effectively engaging culture. The goal was to build momentum, drive attendance and create an experience that felt relevant, welcoming and spiritually grounded.",
+    didLead: "LMM led the full campaign strategy and execution.",
+    did: [
+      "Developed the event concept and positioning",
+      "Built a content strategy to drive awareness and engagement",
+      "Executed social media marketing and rollout",
+      "Managed email marketing and audience communication",
+      "Created partnerships to support community reach",
+    ],
+    results: [
+      "1,200+ event registrations",
+      "50+ young people signed up for a partner church’s youth group",
+      "6 panelists and 7 artists engaged in the experience",
+    ],
+    gallery: [{ src: "/work/reconnect.webp", alt: "The Reconnect, January 2026: where faith, culture and community collide.", w: 720, h: 360 }],
   },
   {
+    slug: "jaell",
     client: "JAELL",
     kind: "Luxury clothing line launch",
     stat: "$8.7K",
@@ -165,8 +283,22 @@ export const cases: Case[] = [
     alt: "A founder in a denim set standing on stone steps in front of a wooden door.",
     pos: "50% 30%",
     links: [],
+    objective: "Provide full marketing support for the launch of JAELL’s new collection by becoming the dependable, behind the scenes team that could carry out her vision and help her hit her revenue goals.",
+    challenge: "The founder had the product and the passion but lacked the capacity. Managing content, email and launch strategy alone was draining her time and energy and causing her to fall behind.",
+    didLead: "As her dedicated team, LMM handled the entire pre launch rollout.",
+    did: [
+      "Wrote and automated her email campaigns to convert new leads",
+      "Developed brand aligned messaging and visuals that matched her luxury positioning",
+    ],
+    results: [
+      "$8,700 in online sales in the first 15 days",
+      "More email subscribers and stronger community engagement",
+      "A stress free launch that let the founder stay focused on fulfilment and vision",
+    ],
+    gallery: [{ src: "/work/jaell.webp", alt: "A founder in a denim set standing on stone steps in front of a wooden door.", w: 468, h: 586 }],
   },
   {
+    slug: "buds-and-bloom",
     client: "Buds & Bloom",
     kind: "Digital product pre launch",
     stat: "266",
@@ -176,8 +308,25 @@ export const cases: Case[] = [
     alt: "The founder of Buds & Bloom seated beside a tall plant.",
     pos: "50% 18%",
     links: [],
+    objective: "Help a wedding planner expand her business internationally by building momentum for her first digital product and validating global demand through organic content.",
+    challenge: "She had the vision to grow beyond local weddings and step into the digital space, but needed a way to attract an international audience without heavy ad spend. Launching a new offer meant finding the right message, creating consistent content and proving that her expertise could resonate with brides and planners worldwide.",
+    didLead: "We created a pre launch system focused on organic growth.",
+    did: [
+      "Crafted messaging that highlighted her expertise and global vision",
+      "Built content designed to educate, inspire and convert signups",
+      "Engaged her audience consistently to build trust and momentum",
+    ],
+    results: [
+      "266 new signups in 2 weeks, all organic and with no ads",
+      "Proof of international interest in her digital product",
+      "A strong foundation to scale her brand beyond wedding planning into education and global resources",
+    ],
+    gallery: [{ src: "/work/buds-bloom.webp", alt: "The founder of Buds & Bloom seated beside a tall plant.", w: 1195, h: 1792 }],
   },
 ];
+
+/** Every case that has its own page, featured one first. */
+export const caseStudies: Case[] = [mayOne, ...cases];
 
 export type Identity = { name: string; kind: string; place: string; image: string; w: number; h: number; alt: string };
 
