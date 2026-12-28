@@ -6,6 +6,10 @@ import { heroWords } from "@/lib/content";
 import { site } from "@/lib/site";
 import Parallax from "./Parallax";
 
+// How far words travel out of the mask. The serif ascenders and descenders overhang the line
+// box, so 105% left a sliver of the old word showing.
+const PARK = 170;
+
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const swap = useRef<HTMLSpanElement>(null);
@@ -20,7 +24,7 @@ export default function Hero() {
     let call: gsap.core.Tween | undefined;
     const ctx = gsap.context(() => {
       // Resting state: first word in place, the rest parked below their masks.
-      chars.slice(1).forEach((c) => gsap.set(c, { yPercent: 105 }));
+      chars.slice(1).forEach((c) => gsap.set(c, { yPercent: PARK }));
       if (reduce) return;
 
       // Intro: lines rise out of their masks, then the supporting copy fades up.
@@ -36,8 +40,8 @@ export default function Hero() {
         const cur = chars[i];
         const nxt = chars[(i + 1) % chars.length];
         const tl = gsap.timeline({ onComplete: () => { i = (i + 1) % chars.length; call = gsap.delayedCall(4.3, loop); } });
-        tl.to(cur, { yPercent: -105, duration: 0.6, ease: "power3.inOut", stagger: 0.032 }, 0)
-          .fromTo(nxt, { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "power3.inOut", stagger: 0.032 }, 0.06);
+        tl.to(cur, { yPercent: -PARK, duration: 0.6, ease: "power3.inOut", stagger: 0.032 }, 0)
+          .fromTo(nxt, { yPercent: PARK }, { yPercent: 0, duration: 0.6, ease: "power3.inOut", stagger: 0.032 }, 0.06);
       };
       call = gsap.delayedCall(4.3 + 1.4, loop);
     }, root);
@@ -55,12 +59,12 @@ export default function Hero() {
             <span aria-hidden="true" className="block">
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-line className="block">We build</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-line className="block">brands that</span></span>
-              <span className="block overflow-hidden pb-[0.18em]">
+              <span className="-mb-[0.34em] -mt-[0.24em] block overflow-hidden pb-[0.34em] pt-[0.24em]">
                 <span data-hero-line className="block">
-                  <span ref={swap} className="serif relative inline-block overflow-hidden pb-[0.16em] pr-[0.12em] align-top text-orange">
+                  <span ref={swap} className="serif relative -mb-[0.3em] -mt-[0.22em] inline-block overflow-hidden pb-[0.3em] pr-[0.12em] pt-[0.22em] align-top text-orange">
                     <span className="invisible">{widest}.</span>
                     {heroWords.map((w) => (
-                      <span key={w} data-word className="absolute left-0 top-0 whitespace-nowrap">
+                      <span key={w} data-word className="absolute left-0 top-[0.22em] whitespace-nowrap">
                         {(w + ".").split("").map((ch, k) => (
                           <span key={k} data-c className="inline-block">{ch}</span>
                         ))}
