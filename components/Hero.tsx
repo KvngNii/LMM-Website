@@ -59,12 +59,12 @@ export default function Hero() {
             <span aria-hidden="true" className="block">
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-line className="block">We build</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span data-hero-line className="block">brands that</span></span>
-              <span className="-mb-[0.34em] -mt-[0.24em] block overflow-hidden pb-[0.34em] pt-[0.24em]">
+              <span className="-mb-[0.34em] -ml-[0.14em] -mt-[0.24em] block overflow-hidden pb-[0.34em] pl-[0.14em] pt-[0.24em]">
                 <span data-hero-line className="block">
-                  <span ref={swap} className="serif relative -mb-[0.3em] -mt-[0.22em] inline-block overflow-hidden pb-[0.3em] pr-[0.12em] pt-[0.22em] align-top text-orange">
+                  <span ref={swap} className="serif relative -mb-[0.3em] -ml-[0.14em] -mt-[0.22em] inline-block overflow-hidden pb-[0.3em] pl-[0.14em] pr-[0.12em] pt-[0.22em] align-top text-orange">
                     <span className="invisible">{widest}.</span>
                     {heroWords.map((w) => (
-                      <span key={w} data-word className="absolute left-0 top-[0.22em] whitespace-nowrap">
+                      <span key={w} data-word className="absolute left-[0.14em] top-[0.22em] whitespace-nowrap">
                         {(w + ".").split("").map((ch, k) => (
                           <span key={k} data-c className="inline-block">{ch}</span>
                         ))}
