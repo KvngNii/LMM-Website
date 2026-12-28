@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap, registerGsap, prefersReducedMotion } from "@/lib/gsap";
 import { heroWords } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, bookingLinkProps } from "@/lib/site";
 import Parallax from "./Parallax";
 
 // How far words travel out of the mask. The serif ascenders and descenders overhang the line
@@ -78,10 +78,10 @@ export default function Hero() {
 
           <div className="mt-10 flex max-w-xl flex-col gap-8">
             <p data-hero-fade className="body-lg text-ivory/80">
-              In house marketing, without the overhead. One team for your strategy, brand, content and growth, built for founders, creatives and changemakers.
+              A brand and creative partner for founders who care about what they build. Strategy, identity, content and marketing from one team.
             </p>
             <div data-hero-fade className="flex flex-wrap gap-3">
-              <a href={site.bookingUrl} className="btn btn-orange">Book a call</a>
+              <a href={site.bookingUrl} {...bookingLinkProps} className="btn btn-orange">Book a call</a>
               <a href="#work" className="btn btn-ghost-light">See the results</a>
             </div>
           </div>

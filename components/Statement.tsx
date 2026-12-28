@@ -10,8 +10,11 @@ export default function Statement() {
   return (
     <section data-nav="light" className="bg-ivory px-4 py-28 md:px-8 md:py-44">
       <p className="eyebrow mb-8 text-charcoal/70">Who we are</p>
-      <Reveal as="h2" className="display-md max-w-[22ch] md:max-w-[26ch]">
-        La’vitta Marketing Management is a full service creative team for the person who is called to something and builds with <span className="serif">intention.</span>
+      <Reveal as="h2" className="display-md max-w-[18ch] md:max-w-[20ch]">
+        Build a brand for what you <span className="serif">believe in.</span>
+      </Reveal>
+      <Reveal as="p" className="body-lg mt-8 max-w-[52ch] text-charcoal/80">
+        LMM is a brand and creative partner bringing strategy, design and marketing together for founders who care about what they build and the people they serve.
       </Reveal>
 
       <div className="mt-24 grid gap-10 md:mt-40 md:grid-cols-3 md:gap-8">

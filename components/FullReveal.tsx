@@ -25,7 +25,7 @@ export default function FullReveal() {
     <section ref={sec} data-nav="dark" className="relative h-[100svh] min-h-[560px] bg-ivory">
       <div ref={frame} className="absolute inset-0 overflow-hidden bg-charcoal">
         <div ref={img} className="absolute inset-0 will-change-transform">
-          <Image src="/img/stationery.webp" alt="LMM stationery, a phone and business cards laid out on dark slate." fill sizes="100vw" className="object-cover" />
+          <Image src="/work/africa-3d-restaurant.webp" alt="3D rendering of the One Africa project in Ghana, produced by LMM for Repaired Nations." fill sizes="100vw" className="object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-charcoal/10" />
         <div className="absolute inset-x-0 bottom-0 px-4 pb-12 text-ivory md:px-8 md:pb-16">
@@ -33,7 +33,7 @@ export default function FullReveal() {
             Born to create, <span className="serif text-orange">built to evolve.</span>
           </Reveal>
           <Reveal as="p" className="body-lg mt-6 max-w-[44ch] text-ivory/85">
-            Your brand isn’t just a logo. It’s a living story. At LMM, we don’t redesign, we rebirth.
+            A brand is a living story. We shape it with you, then keep it moving as the business grows.
           </Reveal>
         </div>
       </div>

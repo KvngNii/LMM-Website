@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cases } from "@/lib/content";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
@@ -27,6 +28,10 @@ export default function Work() {
           <Reveal as="p" className="display-md mt-2">
             in <span className="serif">30 days.</span>
           </Reveal>
+          {/* Placeholder cut from the proposal; swap for the original file. */}
+          <div className="relative mt-12 aspect-square w-full max-w-[460px] overflow-hidden rounded-[4px] bg-ivory/5">
+            <Image src="/work/may-one.webp" alt="May One 2.0 Founders Membership: the clinic reception with the May One name on the wall." fill sizes="(min-width: 768px) 460px, 100vw" className="object-cover" />
+          </div>
         </div>
 
         <div className="space-y-10 md:col-span-6">
@@ -58,16 +63,34 @@ export default function Work() {
       {/* More work */}
       <div className="mt-28 grid gap-px bg-ivory/20 md:mt-40 md:grid-cols-3">
         {cases.map((c, i) => (
-          <article key={c.client} className="group flex min-h-[340px] flex-col justify-between bg-charcoal p-6 transition-colors duration-500 hover:bg-orange hover:text-charcoal md:p-8">
-            <div>
-              <p className="eyebrow text-ivory/70 transition-colors group-hover:text-charcoal/80">{String(i + 1).padStart(2, "0")} / {c.kind}</p>
-              <h3 className="display-md mt-4">{c.client}</h3>
+          <article key={c.client} className="group flex flex-col bg-charcoal transition-colors duration-500 hover:bg-orange hover:text-charcoal">
+            <div className="relative aspect-[4/3] overflow-hidden bg-ivory/5">
+              <Image
+                src={c.image} alt={c.alt} fill sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.04]"
+                style={{ objectPosition: c.pos }}
+              />
             </div>
-            <div>
-              {c.stat && (
-                <p className="mb-3 text-5xl font-medium tracking-tight">{c.stat} <span className="text-base font-normal text-ivory/70 transition-colors group-hover:text-charcoal/80">{c.statLabel}</span></p>
-              )}
-              <p className="text-ivory/80 transition-colors group-hover:text-charcoal">{c.copy}</p>
+            <div className="flex flex-1 flex-col justify-between gap-10 p-6 md:p-8">
+              <div>
+                <p className="eyebrow text-ivory/70 transition-colors group-hover:text-charcoal/80">{String(i + 1).padStart(2, "0")} / {c.kind}</p>
+                <h3 className="display-md mt-4">{c.client}</h3>
+              </div>
+              <div>
+                {c.stat && (
+                  <p className="mb-3 text-5xl font-medium tracking-tight">{c.stat} <span className="text-base font-normal text-ivory/70 transition-colors group-hover:text-charcoal/80">{c.statLabel}</span></p>
+                )}
+                <p className="text-ivory/80 transition-colors group-hover:text-charcoal">{c.copy}</p>
+                {c.links.length > 0 && (
+                  <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+                    {c.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-u">{l.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           </article>
         ))}

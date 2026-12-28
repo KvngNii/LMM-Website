@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { bookingLinkProps, nav, site } from "@/lib/site";
 
 /** Reveal footer: sticky to the bottom of the viewport underneath the page, uncovered as the page scrolls away. */
 export default function Footer() {
@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <p className="eyebrow mb-4 text-ivory/60">Get in touch</p>
             <ul className="space-y-2 text-lg">
-              <li><a href={site.bookingUrl} className="link-u">Book a call</a></li>
+              <li><a href={site.bookingUrl} {...bookingLinkProps} className="link-u">Book a call</a></li>
               {site.email && <li><a href={`mailto:${site.email}`} className="link-u">{site.email}</a></li>}
             </ul>
           </div>

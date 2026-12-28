@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, registerGsap } from "@/lib/gsap";
-import { nav, site } from "@/lib/site";
+import { bookingLinkProps, nav, site } from "@/lib/site";
 import { scrollToHash } from "@/lib/lenis";
 import { useCart } from "./CartProvider";
 
@@ -87,7 +87,7 @@ export default function Nav() {
           <button onClick={() => setOpen(true)} className="link-u text-[0.92rem] font-medium tracking-tight" aria-label={`Open cart, ${count} items`}>
             Cart{count > 0 ? ` (${count})` : ""}
           </button>
-          <a href={site.bookingUrl} className="hidden h-8 items-center rounded-[4px] bg-orange px-3 text-[0.85rem] font-semibold tracking-tight text-charcoal transition-colors hover:bg-ivory md:inline-flex">Book a call</a>
+          <a href={site.bookingUrl} {...bookingLinkProps} className="hidden h-8 items-center rounded-[4px] bg-orange px-3 text-[0.85rem] font-semibold tracking-tight text-charcoal transition-colors hover:bg-ivory md:inline-flex">Book a call</a>
           <button className="text-[0.92rem] font-medium md:hidden" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="mobile-menu">
             {menu ? "Close" : "Menu"}
           </button>
@@ -106,7 +106,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <a href={site.bookingUrl} className="btn btn-orange mt-8 w-fit">Book a call</a>
+        <a href={site.bookingUrl} {...bookingLinkProps} className="btn btn-orange mt-8 w-fit">Book a call</a>
       </div>
     </>
   );
