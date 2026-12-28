@@ -8,12 +8,12 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lavittamm.com"),
-  title: "LMM Africa | Build a brand that converts",
+  title: "LMM | Brand and Creative Partner",
   description:
-    "La’vitta Marketing Management is a full service creative marketing team for founders, creatives and changemakers. In house marketing, without the overhead.",
+    "LMM is a brand and creative partner bringing strategy, design and marketing together for founders who care about what they build and the people they serve.",
   openGraph: {
-    title: "LMM Africa | Build a brand that converts",
-    description: "In house marketing, without the overhead. Strategy, brand, content and growth from one team.",
+    title: "LMM | Brand and Creative Partner",
+    description: "Strategy, identity, content and marketing from one team, for founders who care about what they build.",
     type: "website",
   },
 };

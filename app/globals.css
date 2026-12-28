@@ -87,6 +87,25 @@ body {
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* ---------- Marquee rows (client logos, cover art) ---------- */
+.marquee-wrap { overflow: hidden; }
+.marquee-fade { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.marquee { display: flex; width: max-content; animation: marquee var(--marquee-dur, 60s) linear infinite; will-change: transform; }
+.marquee-rev { animation-direction: reverse; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+.marquee-group { display: flex; flex-shrink: 0; align-items: center; gap: clamp(40px, 6vw, 88px); padding-right: clamp(40px, 6vw, 88px); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Horizontal scroll section ---------- */
+.hs-scroll { overflow-x: auto; scroll-snap-type: x proximity; }
+.hs[data-pinned="true"] .hs-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hs[data-pinned="true"] .hs-scroll { overflow: visible; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  /* No endless motion: marquees become static, wrapping rows and the looped copy is hidden. */
+  .marquee { animation: none !important; width: auto; }
+  .marquee-group { flex-wrap: wrap; padding: 0 1rem; row-gap: 24px; }
+  .marquee-group[aria-hidden="true"] { display: none; }
+  .marquee-fade { -webkit-mask-image: none; mask-image: none; }
 }

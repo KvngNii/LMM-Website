@@ -30,7 +30,7 @@ Node 22 and npm 10 were used. If you run `next start` in the background while te
 1. Fonts: only Manrope and FreightDisp Pro (registered as "Freight Disp Pro"). Never add another family.
 2. May One case study headline must read "$30K+ in 30 Days". Evidence: $19,690 from premium offers plus $11,000 from drop ins and recurring services equals $30,690. Do not reintroduce the old "200 percent revenue growth in 45 days" line unless the owner asks.
 3. The store and cart stay. LMM will sell books.
-4. A booking link must exist. The real URL is not supplied yet.
+4. A booking link must exist. It is set in `lib/site.ts` (Calendly connection call page, taken from the LMM 2027 proposal).
 5. Team: Loren, Nii, Chris, Elikem, AY. Chris is the person previously labelled Atiemo in the Drive file name. Dalene has left and must not appear.
 6. Writing style for any copy or reports: no hyphens in prose, no em dashes, conversational and direct, no cliches. Write "in house", "full service", "long term" without hyphens. Do not use the tagline "Forged, not found."
 7. Be upfront about limits. Never invent content, figures, contact details or links. Use a clearly marked placeholder instead.
@@ -62,7 +62,8 @@ Voice lines already used from brand materials: "The Most Beautiful Thing You Can
 
     app/
       layout.tsx          fonts preload, js class, providers, Nav, CartDrawer, main (z 10) and Footer
-      page.tsx            home: Hero, Statement, CostSection, Services, FullReveal, Work, TeamCarousel, StoreTeaser, CTA
+      page.tsx            home: Hero, ClientLogos, Statement, CostSection, Services, FullReveal, Work, Identities, CoverArt, TeamCarousel, StoreTeaser, CTA
+      work/[slug]/page.tsx  case study page, one per entry in `caseStudies` (statically generated, 404 for unknown slugs)
       store/page.tsx      store page using StoreGrid
       globals.css         font faces, brand tokens (@theme), type scale, buttons, helpers
       icon.png            favicon (orange icon on charcoal)
@@ -73,6 +74,9 @@ Voice lines already used from brand materials: "The Most Beautiful Thing You Can
       Reveal.tsx          line mask reveal and fade variant
       Parallax.tsx        oversized wrapper that drifts up to 34px
       CountUp.tsx         number count up on scroll
+      ClientLogos.tsx     slow marquee of client marks (CSS only, static when reduced motion is on)
+      Identities.tsx      brand identity boards on a horizontal track, pinned on desktop, swipeable row on phones
+      CoverArt.tsx        marquee of album and single cover art, runs the other way
       Statement.tsx, CostSection.tsx, Services.tsx, FullReveal.tsx, Work.tsx,
       TeamCarousel.tsx, StoreTeaser.tsx, CTA.tsx, Footer.tsx
       CartProvider.tsx    cart state with localStorage persistence (guarded by try and catch)
@@ -89,6 +93,8 @@ Voice lines already used from brand materials: "The Most Beautiful Thing You Can
       logos/              27 named logo PNGs (1200px or 900px wide) plus icon only crops
       team/               loren, nii, chris, elikem, ay (webp, 1400px long edge)
       img/                phone-clarity, stationery, born-to-create (brand mockups, webp)
+      work/               client work cut from the LMM 2027 proposal: single images, boards/ (6 identity boards),
+                          covers/ (12 cover arts), logos/ (20 client marks on ivory). PLACEHOLDER RESOLUTION, see open items.
 
 Search the repo for `TODO(LMM)` to find every placeholder.
 
@@ -120,7 +126,11 @@ Unverified on the reference site (so not copied): hover states beyond basics, th
 
 - Services and pricing: LMM 2026 Service Offerings Brochure (Ghana). Prices shown on the site are only the three starting prices: complete rebrand $3,500, social media and content from $2,000 a month, documentary from $4,000.
 - In house cost comparison (shown in CostSection): Strategist $3,000 to $6,000, Social Media Manager $2,000 to $4,000, Content Creator $2,500 to $5,000, Designer $1,500 to $3,000, Ads Manager $1,000 to $3,000, Email Specialist $1,000 to $2,500, total $11,000 to $23,500 a month.
-- Case studies: May One (featured), One Africa crowdfunding for Repaired Nations ($11K+ in 40 days), A Holy Culture Christmas album campaign, Madam Lucy Gari rebranding, documentary and website.
+- Case studies (from the LMM 2027 proposal): May One (featured), One Africa crowdfunding for Repaired Nations ($11K+ in 40 days), A Holy Culture Christmas album campaign, Madam Lucy Gari rebranding, documentary and website, The Reconnect for Holy Culture Radio (1,200+ event registrations), JAELL ($8.7K in the first 15 days of pre launch), Buds & Bloom (266 organic signups in 2 weeks). Video and website links on the cards are the links in that proposal.
+- Positioning: the Master Brand Strategy (Nov 2026) calls LMM a "Brand and Creative Partner" and bans patterns like "We don't just X, we Y" and "It's not about X, it's about Y". Hero text, the Statement section and the page metadata now follow it. Outcome claims need evidence (public claims standard), so keep result figures to the ones above.
+- Case study pages (`/work/[slug]`): every card in `Work.tsx` and the May One block link to one. All the text comes from the proposal (objective, challenge, what we did, results). Content lives in `lib/content.ts` (`mayOne`, `cases`, `caseStudies`); adding an entry there creates its page. Founders are not named, only described as "the founder".
+- Not used on purpose: the proposal's $3,500 a month package and discount, and the proposal's "200 percent revenue growth in 45 days" line.
+- Known details to check: the May One image shows an offer date of September 30, 2024; the Holy Culture Radio line says SiriusXM (the proposal spells it "Siruux XM").
 - Team roles: Loren La’Vitta Founder and CEO, Nii Hammond Partner and Director of Operations, Chris Creative Director, Elikem Director of Brand Voice, AY Multimedia Specialist.
 
 ## 9. Assets and where the originals live
@@ -142,13 +152,13 @@ No SVG logos exist. The icon only logos in `public/logos/icon-*.png` were croppe
 
 ## 10. Open items
 
-1. Booking URL: set `bookingUrl` in `lib/site.ts`. Until then the buttons point at `#book`.
+1. Booking URL: done. `bookingUrl` in `lib/site.ts` points at the Calendly connection call page from the proposal. The handle is spelled `lavitamm` with one t; the owner confirmed it.
 2. Real books: titles, authors, prices, cover images in `lib/products.ts`. Replace `ProductCover` with real images.
 3. Payments: Checkout in `CartDrawer.tsx` does nothing. Ask which provider (Paystack or Stripe are the likely choices), then build checkout and order confirmation.
 4. Public contact details and social links: `site.email` and `site.instagram` are empty, so the footer hides them.
 5. FreightDisp Pro web licence: confirm or buy before launch.
-6. Services section visuals reuse three brand mockups. Replace with real client work or photography when available.
-7. Madam Lucy Gari case card: the brochure slide for it had May One text pasted in by mistake. The card currently has generic copy only. Ask for the correct copy.
+6. Media in `public/work` is cut from the proposal PDF and is low resolution (most images 400 to 1,200px wide, logos about 130px). The owner will supply originals. Same file names keep the code working; the full screen reveal (`FullReveal.tsx`, a One Africa 3D render at 925px) is the slot that most needs a bigger file. The owner has given permission to show the clients in the proposal.
+7. Madam Lucy Gari case card: now written from the proposal slide. It lists no figures because the proposal gives none.
 8. Cost figure conflict: the old site used a $30,000 figure and the brochure shows $11,000 to $23,500 a month. The new site uses the brochure figures. Confirm.
 9. Hero imagery: the hero uses a brand mockup. The owner may supply a better hero photo.
 
