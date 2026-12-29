@@ -70,7 +70,7 @@ Voice lines already used from brand materials: "The Most Beautiful Thing You Can
     components/
       SmoothScroll.tsx    Lenis plus GSAP ticker sync (skipped for reduced motion)
       Nav.tsx             pill nav, hides on scroll down, flips colours over dark sections, mobile menu
-      Hero.tsx            word swap headline, intro, parallax phone image
+      Hero.tsx            word swap headline, intro, full bleed team photo (img/hero-team.webp) that fades into the charcoal
       Reveal.tsx          line mask reveal and fade variant
       Parallax.tsx        oversized wrapper that drifts up to 34px
       CountUp.tsx         number count up on scroll
@@ -128,7 +128,7 @@ Unverified on the reference site (so not copied): hover states beyond basics, th
 - In house cost comparison (shown in CostSection): Strategist $3,000 to $6,000, Social Media Manager $2,000 to $4,000, Content Creator $2,500 to $5,000, Designer $1,500 to $3,000, Ads Manager $1,000 to $3,000, Email Specialist $1,000 to $2,500, total $11,000 to $23,500 a month.
 - Case studies (from the LMM 2027 proposal): May One (featured), One Africa crowdfunding for Repaired Nations ($11K+ in 40 days), A Holy Culture Christmas album campaign, Madam Lucy Gari rebranding, documentary and website, The Reconnect for Holy Culture Radio (1,200+ event registrations), JAELL ($8.7K in the first 15 days of pre launch), Buds & Bloom (266 organic signups in 2 weeks). Video and website links on the cards are the links in that proposal.
 - Positioning: the Master Brand Strategy (Nov 2026) calls LMM a "Brand and Creative Partner" and bans patterns like "We don't just X, we Y" and "It's not about X, it's about Y". Hero text, the Statement section and the page metadata now follow it. Outcome claims need evidence (public claims standard), so keep result figures to the ones above.
-- Case study pages (`/work/[slug]`): every card in `Work.tsx` and the May One block link to one. All the text comes from the proposal (objective, challenge, what we did, results). Content lives in `lib/content.ts` (`mayOne`, `cases`, `caseStudies`); adding an entry there creates its page. Founders are not named, only described as "the founder".
+- Case study pages (`/work/[slug]`): every card in `Work.tsx` and the May One block link to one. All the text comes from the proposal (objective, challenge, what we did, results). Content lives in `lib/content.ts` (`mayOne`, `cases`, `caseStudies`); adding an entry there creates its page. Founders are not named, only described as "the founder". The page is visual first: hero with the name, one image and the headline number; a one line `headline` with the long brief behind a "Read the brief" disclosure; results as big count up numbers on orange (`results` are `{ figure?, label }`); "What we did" as a large typographic list; then a staggered gallery (`ClipReveal.tsx`), the next case and the CTA. The blurred hero backdrop hides the low resolution of the placeholder images.
 - Not used on purpose: the proposal's $3,500 a month package and discount, and the proposal's "200 percent revenue growth in 45 days" line.
 - Known details to check: the May One image shows an offer date of September 30, 2024; the Holy Culture Radio line says SiriusXM (the proposal spells it "Siruux XM").
 - Team roles: Loren La’Vitta Founder and CEO, Nii Hammond Partner and Director of Operations, Chris Creative Director, Elikem Director of Brand Voice, AY Multimedia Specialist.
@@ -160,7 +160,7 @@ No SVG logos exist. The icon only logos in `public/logos/icon-*.png` were croppe
 6. Media in `public/work` is cut from the proposal PDF and is low resolution (most images 400 to 1,200px wide, logos about 130px). The owner will supply originals. Same file names keep the code working; the full screen reveal (`FullReveal.tsx`, a One Africa 3D render at 925px) is the slot that most needs a bigger file. The owner has given permission to show the clients in the proposal.
 7. Madam Lucy Gari case card: now written from the proposal slide. It lists no figures because the proposal gives none.
 8. Cost figure conflict: the old site used a $30,000 figure and the brochure shows $11,000 to $23,500 a month. The new site uses the brochure figures. Confirm.
-9. Hero imagery: the hero uses a brand mockup. The owner may supply a better hero photo.
+9. Hero imagery: done. The hero uses the team photo `public/img/hero-team.webp`, on the right from 1024px up and across the top below that, with charcoal gradients over it. `img/phone-clarity.webp` is no longer used anywhere.
 
 ## 11. Suggested next steps
 

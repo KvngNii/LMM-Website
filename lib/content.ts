@@ -97,9 +97,12 @@ export const services: Service[] = [
 ];
 
 export type CaseLink = { label: string; href: string };
+export type CaseResult = { figure?: string; label: string };
 export type CaseImage = { src: string; alt: string; w: number; h: number };
 export type Case = {
   slug: string;
+  /** One line hook for the top of the case study page. */
+  headline: string;
   client: string;
   kind: string;
   stat: string;
@@ -116,7 +119,8 @@ export type Case = {
   challenge: string;
   didLead: string;
   did: string[];
-  results: string[];
+  /** A figure is shown big, with the label under it. Without one the label stands alone. */
+  results: CaseResult[];
   /** First image is the page hero, the rest fill the gallery. */
   gallery: CaseImage[];
 };
@@ -125,6 +129,7 @@ export type Case = {
 // document, to be swapped for the original high resolution files.
 export const mayOne: Case = {
   slug: "may-one",
+    headline: "More than doubling monthly revenue to fund a clinic move, without ads.",
   client: "May One",
   kind: "Sports medicine clinic",
   stat: "$30K+",
@@ -143,9 +148,9 @@ export const mayOne: Case = {
     "Created a social media and email marketing strategy",
   ],
   results: [
-    "$19,690 from premium offers",
-    "$11,000 from drop ins and recurring services",
-    "$30,690 in total within 30 days",
+    { figure: "$19,690", label: "from premium offers" },
+    { figure: "$11,000", label: "from drop ins and recurring services" },
+    { figure: "$30,690", label: "in total, within 30 days" },
   ],
   gallery: [{ src: "/work/may-one.webp", alt: "May One 2.0 Founders Membership: the clinic reception with the May One name on the wall.", w: 440, h: 440 }],
 };
@@ -153,6 +158,7 @@ export const mayOne: Case = {
 export const cases: Case[] = [
   {
     slug: "one-africa",
+    headline: "Turning a vision for Ghana into a campaign people could back.",
     client: "One Africa",
     kind: "Crowdfunding campaign for Repaired Nations",
     stat: "$11K+",
@@ -172,9 +178,9 @@ export const cases: Case[] = [
       "Led campaign messaging, content and creative direction",
     ],
     results: [
-      "$11,000 raised through the campaign",
-      "The vision became a cohesive, marketable brand experience",
-      "Documentary and 3D assets that helped audiences picture the project’s future",
+      { figure: "$11,000", label: "raised through the campaign" },
+      { label: "A cohesive, marketable brand experience" },
+      { label: "Documentary and 3D assets that helped audiences picture the project’s future" },
     ],
     gallery: [
       { src: "/work/africa-3d-restaurant.webp", alt: "3D rendering of the One Africa project in Ghana, produced by LMM for Repaired Nations.", w: 925, h: 521 },
@@ -186,6 +192,7 @@ export const cases: Case[] = [
   },
   {
     slug: "a-holy-culture-christmas",
+    headline: "One campaign for many artists, from first idea to public launch.",
     client: "A Holy Culture Christmas",
     kind: "Album campaign",
     stat: "",
@@ -206,14 +213,15 @@ export const cases: Case[] = [
       "Managed the social media and digital rollout",
     ],
     results: [
-      "One cohesive campaign built around multiple artists and releases",
-      "A unified visual identity across music, video and digital content",
-      "The full rollout managed from creative development through public launch",
+      { label: "One cohesive campaign built around multiple artists and releases" },
+      { label: "A unified visual identity across music, video and digital content" },
+      { label: "The full rollout managed from creative development through public launch" },
     ],
     gallery: [{ src: "/work/covers/cover-05.webp", alt: "Single cover for A Holy Culture Christmas: a gloved hand holding a cassette tape against a blue sky.", w: 600, h: 600 }],
   },
   {
     slug: "madam-lucy-gari",
+    headline: "A brand and a story to match more than a decade of gari making.",
     client: "Madam Lucy Gari",
     kind: "Rebranding, documentary and website",
     stat: "",
@@ -235,9 +243,9 @@ export const cases: Case[] = [
       "Developed campaign messaging and creative assets",
     ],
     results: [
-      "A refreshed, market ready brand with clearer positioning",
-      "Stronger brand storytelling",
-      "A documentary showcasing her story, her products and her community impact",
+      { label: "A refreshed, market ready brand with clearer positioning" },
+      { label: "Stronger brand storytelling" },
+      { label: "A documentary showcasing her story, her products and her community impact" },
     ],
     gallery: [
       { src: "/work/gari-farmer.webp", alt: "A woman in a green Madam Lucy Gari shirt and hairnet standing in a cassava field.", w: 1089, h: 726 },
@@ -247,6 +255,7 @@ export const cases: Case[] = [
   },
   {
     slug: "the-reconnect",
+    headline: "An event that brought youth, artists and community back to the Church.",
     client: "The Reconnect",
     kind: "Event campaign for Holy Culture Radio",
     stat: "1,200+",
@@ -266,14 +275,16 @@ export const cases: Case[] = [
       "Created partnerships to support community reach",
     ],
     results: [
-      "1,200+ event registrations",
-      "50+ young people signed up for a partner church’s youth group",
-      "6 panelists and 7 artists engaged in the experience",
+      { figure: "1,200+", label: "event registrations" },
+      { figure: "50+", label: "young people signed up for a partner church’s youth group" },
+      { figure: "6", label: "panelists engaged in the experience" },
+      { figure: "7", label: "artists engaged in the experience" },
     ],
     gallery: [{ src: "/work/reconnect.webp", alt: "The Reconnect, January 2026: where faith, culture and community collide.", w: 720, h: 360 }],
   },
   {
     slug: "jaell",
+    headline: "A luxury launch carried by a team working behind the scenes.",
     client: "JAELL",
     kind: "Luxury clothing line launch",
     stat: "$8.7K",
@@ -291,14 +302,15 @@ export const cases: Case[] = [
       "Developed brand aligned messaging and visuals that matched her luxury positioning",
     ],
     results: [
-      "$8,700 in online sales in the first 15 days",
-      "More email subscribers and stronger community engagement",
-      "A stress free launch that let the founder stay focused on fulfilment and vision",
+      { figure: "$8,700", label: "in online sales in the first 15 days" },
+      { label: "More email subscribers and stronger community engagement" },
+      { label: "A stress free launch that let the founder stay focused on fulfilment and vision" },
     ],
     gallery: [{ src: "/work/jaell.webp", alt: "A founder in a denim set standing on stone steps in front of a wooden door.", w: 468, h: 586 }],
   },
   {
     slug: "buds-and-bloom",
+    headline: "Testing global demand for a first digital product, with organic content only.",
     client: "Buds & Bloom",
     kind: "Digital product pre launch",
     stat: "266",
@@ -317,9 +329,9 @@ export const cases: Case[] = [
       "Engaged her audience consistently to build trust and momentum",
     ],
     results: [
-      "266 new signups in 2 weeks, all organic and with no ads",
-      "Proof of international interest in her digital product",
-      "A strong foundation to scale her brand beyond wedding planning into education and global resources",
+      { figure: "266", label: "new signups in 2 weeks, all organic and with no ads" },
+      { label: "Proof of international interest in her digital product" },
+      { label: "A strong foundation to scale beyond wedding planning into education and global resources" },
     ],
     gallery: [{ src: "/work/buds-bloom.webp", alt: "The founder of Buds & Bloom seated beside a tall plant.", w: 1195, h: 1792 }],
   },
