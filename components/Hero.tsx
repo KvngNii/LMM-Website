@@ -30,8 +30,10 @@ export default function Hero() {
       // Intro: lines rise out of their masks, then the supporting copy fades up.
       gsap.set("[data-hero-line]", { yPercent: 110 });
       gsap.set("[data-hero-fade]", { opacity: 0, y: 24 });
+      gsap.set("[data-hero-bg]", { opacity: 0 });
       const intro = gsap.timeline({ delay: 0.15, defaults: { ease: "power3.out" } });
-      intro.to("[data-hero-line]", { yPercent: 0, duration: 1, stagger: 0.09 })
+      intro.to("[data-hero-bg]", { opacity: 1, duration: 1.8, ease: "power2.out" }, 0)
+           .to("[data-hero-line]", { yPercent: 0, duration: 1, stagger: 0.09 }, 0)
            .to("[data-hero-fade]", { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, "-=0.55");
 
       // Word swap: hold 4.3s, swap 0.6s, 32ms stagger between letters.
@@ -53,7 +55,18 @@ export default function Hero() {
 
   return (
     <section ref={root} data-nav="dark" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-charcoal px-4 pb-10 pt-28 text-ivory md:px-8">
-      <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12">
+      {/* Team photo. It runs to the edge of the hero and dissolves into the charcoal, so there is no frame around it:
+          down into the headline on phones, left into the text on desktop. */}
+      <div data-hero-bg className="absolute inset-x-0 top-0 h-[68%] lg:bottom-0 lg:left-auto lg:right-0 lg:top-12 lg:h-auto lg:w-[60%]">
+        <Parallax className="h-full w-full !rounded-none">
+          <Image src="/img/hero-team.webp" alt="Two LMM Africa team members in black LMM shirts, smiling as they work together at a laptop." fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover object-[58%_50%] lg:object-[60%_50%]" />
+        </Parallax>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-transparent lg:bg-gradient-to-r lg:from-charcoal lg:via-charcoal/40 lg:to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-1/3 bg-gradient-to-t from-charcoal to-transparent lg:block" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-charcoal to-transparent lg:h-48" />
+      </div>
+
+      <div className="relative z-10 grid grid-cols-1 items-end gap-10 md:grid-cols-12">
         <div className="md:col-span-8">
           <h1 className="display-xl" aria-label={`We build brands that ${heroWords.join(", ")}.`}>
             <span aria-hidden="true" className="block">
@@ -85,12 +98,6 @@ export default function Hero() {
               <a href="#work" className="btn btn-ghost-light">See the results</a>
             </div>
           </div>
-        </div>
-
-        <div data-hero-fade className="md:col-span-4">
-          <Parallax className="aspect-[4/5] w-full">
-            <Image src="/img/phone-clarity.webp" alt="A phone showing the LMM message: the most beautiful thing you can build is clarity." fill priority sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-          </Parallax>
         </div>
       </div>
     </section>

@@ -70,7 +70,7 @@ Voice lines already used from brand materials: "The Most Beautiful Thing You Can
     components/
       SmoothScroll.tsx    Lenis plus GSAP ticker sync (skipped for reduced motion)
       Nav.tsx             pill nav, hides on scroll down, flips colours over dark sections, mobile menu
-      Hero.tsx            word swap headline, intro, parallax phone image
+      Hero.tsx            word swap headline, intro, full bleed team photo (img/hero-team.webp) that fades into the charcoal
       Reveal.tsx          line mask reveal and fade variant
       Parallax.tsx        oversized wrapper that drifts up to 34px
       CountUp.tsx         number count up on scroll
@@ -160,7 +160,7 @@ No SVG logos exist. The icon only logos in `public/logos/icon-*.png` were croppe
 6. Media in `public/work` is cut from the proposal PDF and is low resolution (most images 400 to 1,200px wide, logos about 130px). The owner will supply originals. Same file names keep the code working; the full screen reveal (`FullReveal.tsx`, a One Africa 3D render at 925px) is the slot that most needs a bigger file. The owner has given permission to show the clients in the proposal.
 7. Madam Lucy Gari case card: now written from the proposal slide. It lists no figures because the proposal gives none.
 8. Cost figure conflict: the old site used a $30,000 figure and the brochure shows $11,000 to $23,500 a month. The new site uses the brochure figures. Confirm.
-9. Hero imagery: the hero uses a brand mockup. The owner may supply a better hero photo.
+9. Hero imagery: done. The hero uses the team photo `public/img/hero-team.webp`, on the right from 1024px up and across the top below that, with charcoal gradients over it. `img/phone-clarity.webp` is no longer used anywhere.
 
 ## 11. Suggested next steps
 
