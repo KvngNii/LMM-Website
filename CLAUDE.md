@@ -181,3 +181,4 @@ No SVG logos exist. The icon only logos in `public/logos/icon-*.png` were croppe
 - Pinned sections use `window.matchMedia("(min-width: 768px)")` and rebuild on change. Keep the mobile fallbacks in step with the desktop content.
 - Lenis does not need to be started inside `ScrollTrigger.scrollerProxy` because it scrolls the document itself.
 - Do not add fonts through `next/font`. The site uses local WOFF2 files with `font-display: swap` and preloads three of them.
+- `FullReveal.tsx` has three things that stop a thin light line at its bottom seam on scaled displays (fractional pixel ratios such as 125 percent): its section background switches from ivory to charcoal once the reveal is fully open, the dark gradient lives inside the image layer, and a 2px charcoal guard row sits at the bottom of the frame. Keep all three if you change that section.
